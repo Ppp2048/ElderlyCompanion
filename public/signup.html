@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — AI Companion</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-illustration">
+        <div class="auth-icon">💛</div>
+        <h2>Join Your Companion</h2>
+        <p>Create your profile and start experiencing the warmth of an AI companion that truly cares about your wellbeing.</p>
+      </div>
+      <div class="auth-form-section">
+        <h2>Create Account</h2>
+        <p class="subtitle">Set up your companion profile</p>
+
+        <div class="form-error" id="formError">
+          <span>⚠️</span>
+          <span id="errorText"></span>
+        </div>
+
+        <form class="auth-form" id="signupForm">
+          <div class="input-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Margaret Johnson" required>
+          </div>
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a strong password" required minlength="6">
+            <div class="password-strength"><div class="password-strength-bar" id="strengthBar"></div></div>
+          </div>
+          <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" required>
+          </div>
+
+          <div class="optional-section">
+            <div class="section-title">Emergency Contact (Recommended)</div>
+            <div class="input-group">
+              <label for="emergencyName">Contact Name</label>
+              <input type="text" id="emergencyName" placeholder="e.g. Sarah (Daughter)">
+            </div>
+            <div class="input-group">
+              <label for="emergencyPhone">Contact Phone</label>
+              <input type="tel" id="emergencyPhone" placeholder="e.g. +1 555 0123">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="preferredTime">Preferred Conversation Time</label>
+            <select id="preferredTime">
+              <option value="morning">🌅 Morning (8 AM - 12 PM)</option>
+              <option value="afternoon">☀️ Afternoon (12 PM - 5 PM)</option>
+              <option value="evening">🌙 Evening (5 PM - 9 PM)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="signupBtn">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a href="/login">Log In</a></p>
+          <p class="mt-1"><a href="/">← Back to Home</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Password strength
+    document.getElementById('password').addEventListener('input', (e) => {
+      const bar = document.getElementById('strengthBar');
+      const val = e.target.value;
+      bar.className = 'password-strength-bar';
+      if (val.length >= 8 && /[A-Z]/.test(val) && /[0-9]/.test(val)) bar.classList.add('strong');
+      else if (val.length >= 6) bar.classList.add('medium');
+      else if (val.length > 0) bar.classList.add('weak');
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPassword').value;
+      if (pw !== cpw) {
+        document.getElementById('formError').classList.add('show');
+        document.getElementById('errorText').textContent = 'Passwords do not match';
+        return;
+      }
+      const btn = document.getElementById('signupBtn');
+      btn.textContent = 'Creating account...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            password: pw,
+            emergencyContact: {
+              name: document.getElementById('emergencyName').value,
+              phone: document.getElementById('emergencyPhone').value
+            },
+            preferredTime: document.getElementById('preferredTime').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        window.location.href = '/companion';
+      } catch (err) {
+        document.getElementById('formError').classList.add('show');
+        document.getElementById('errorText').textContent = err.message;
+        btn.textContent = 'Create Account';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

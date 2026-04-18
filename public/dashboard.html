@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caregiver Dashboard — AI Companion</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <a href="/" class="navbar-brand">
+      <span class="brand-icon">💛</span>
+      <span>AI Companion</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="/companion">Companion</a></li>
+      <li><a href="/dashboard" class="text-gold">Dashboard</a></li>
+    </ul>
+    <div class="navbar-auth">
+      <span id="userName" style="color:var(--text-secondary);font-size:0.9rem;"></span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Log Out</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-page">
+    <div class="dashboard-grid">
+
+      <!-- Alert Panel -->
+      <div class="dash-card full-width">
+        <div class="dash-card-header">
+          <h3>🚨 Emergency Alerts</h3>
+          <span class="badge badge-high" id="alertCount">0 active</span>
+        </div>
+        <div class="alert-list" id="alertList">
+          <div class="no-alerts">✅ No active alerts — everything looks good!</div>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>👤 User Profile</h3>
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <div class="profile-info">
+            <h3 id="profileName">Loading...</h3>
+            <p id="profileEmail">--</p>
+            <p id="profilePreferred">--</p>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="status-item mb-2">
+            <span>📞 Emergency Contact:</span>
+            <span id="profileEmergency" class="text-gold">--</span>
+          </div>
+          <div class="status-item">
+            <span>💬 Total Interactions:</span>
+            <span id="profileInteractions" class="text-teal">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentiment Chart -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>📈 Sentiment Trend</h3>
+        </div>
+        <div class="chart-container">
+          <canvas id="sentimentChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Reminders -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>💊 Reminders</h3>
+          <button class="btn btn-primary btn-sm" onclick="showAddReminder()">+ Add</button>
+        </div>
+        <div class="reminder-list" id="reminderList">
+          <div class="no-alerts">No reminders set yet</div>
+        </div>
+      </div>
+
+      <!-- Conversation Timeline -->
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3>💬 Recent Conversations</h3>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="no-alerts">No conversations yet</div>
+        </div>
+      </div>
+
+      <!-- Workflow Output -->
+      <div class="dash-card full-width">
+        <div class="dash-card-header">
+          <h3>⚙️ Last Workflow Output</h3>
+        </div>
+        <div class="workflow-output">
+          <pre id="workflowOutput">No workflow runs yet. Start a conversation to see the pipeline output.</pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Add Reminder Modal -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal">
+      <h3>💊 Add Reminder</h3>
+      <form id="reminderForm">
+        <div class="input-group">
+          <label for="reminderMsg">Reminder Message</label>
+          <input type="text" id="reminderMsg" placeholder="e.g. Take blood pressure medication" required>
+        </div>
+        <div class="input-group">
+          <label for="reminderTime">Time</label>
+          <input type="time" id="reminderTime" required>
+        </div>
+        <div class="input-group">
+          <label for="reminderRepeat">Repeat</label>
+          <select id="reminderRepeat">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="once">Once</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:0.8rem;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Add Reminder</button>
+          <button type="button" class="btn btn-ghost" onclick="hideAddReminder()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* ─── Voice Companion Page ──────────────── */
+.companion-page {
+  min-height: 100vh; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%, rgba(127, 90, 240, 0.06) 0%, transparent 60%),
+              var(--bg-primary);
+  padding-top: 70px;
+}
+.companion-main {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 2rem; position: relative;
+}
+
+/* ─── Voice Orb ──────────────── */
+.orb-container {
+  position: relative; width: 220px; height: 220px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 2rem;
+}
+.orb {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--accent-teal), var(--accent-purple));
+  box-shadow: 0 0 60px rgba(78, 205, 196, 0.3), 0 0 120px rgba(127, 90, 240, 0.15);
+  transition: var(--transition);
+  cursor: pointer; position: relative; z-index: 2;
+}
+.orb-ring {
+  position: absolute; border-radius: 50%;
+  border: 2px solid rgba(78, 205, 196, 0.15);
+  animation: orb-pulse 3s ease-in-out infinite;
+}
+.orb-ring:nth-child(1) { width: 170px; height: 170px; animation-delay: 0s; }
+.orb-ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.5s; }
+.orb-ring:nth-child(3) { width: 230px; height: 230px; animation-delay: 1s; }
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.08); opacity: 0.15; }
+}
+
+/* Orb States */
+.orb.idle { background: radial-gradient(circle at 35% 35%, var(--accent-teal), var(--accent-purple)); }
+.orb.listening {
+  background: radial-gradient(circle at 35% 35%, var(--accent-green), var(--accent-teal));
+  box-shadow: 0 0 80px rgba(44, 182, 125, 0.4);
+  animation: orb-listen 1s ease-in-out infinite;
+}
+@keyframes orb-listen {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.orb.thinking {
+  background: radial-gradient(circle at 35% 35%, var(--accent-gold), var(--accent-purple));
+  animation: orb-think 1.5s linear infinite;
+}
+@keyframes orb-think { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.orb.speaking {
+  background: radial-gradient(circle at 35% 35%, var(--accent-gold), #d4a03a);
+  box-shadow: 0 0 80px rgba(226, 176, 74, 0.4);
+  animation: orb-speak 0.8s ease-in-out infinite;
+}
+@keyframes orb-speak {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.orb.alert {
+  background: radial-gradient(circle at 35% 35%, var(--accent-coral), #e05555);
+  box-shadow: 0 0 80px rgba(255, 107, 107, 0.5);
+  animation: orb-alert 0.5s ease-in-out infinite;
+}
+@keyframes orb-alert {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.orb-label {
+  text-align: center; color: var(--text-secondary); font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+.orb-label .state-text { font-weight: 600; color: var(--accent-teal); }
+
+/* ─── Talk Button ──────────────── */
+.talk-btn {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-gold), #d4a03a);
+  border: none; cursor: pointer; color: var(--bg-primary);
+  font-size: 1.8rem;
+  box-shadow: 0 0 30px rgba(226, 176, 74, 0.3);
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.talk-btn:hover { transform: scale(1.1); box-shadow: 0 0 50px rgba(226, 176, 74, 0.5); }
+.talk-btn.active {
+  background: linear-gradient(135deg, var(--accent-coral), #e05555);
+  box-shadow: 0 0 30px rgba(255, 107, 107, 0.4);
+  animation: talk-pulse 1s infinite;
+}
+@keyframes talk-pulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 0 50px rgba(255, 107, 107, 0.6); }
+}
+
+/* ─── Quick Actions ──────────────── */
+.quick-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem; }
+
+/* ─── Status Bar ──────────────── */
+.status-bar {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  padding: 1rem; border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem; color: var(--text-muted);
+}
+.status-item { display: flex; align-items: center; gap: 0.4rem; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.green { background: var(--accent-green); box-shadow: 0 0 8px rgba(44, 182, 125, 0.5); }
+.status-dot.yellow { background: var(--accent-gold); box-shadow: 0 0 8px rgba(226, 176, 74, 0.5); }
+.status-dot.red { background: var(--accent-coral); box-shadow: 0 0 8px rgba(255, 107, 107, 0.5); }
+
+/* ─── Transcript Panel ──────────────── */
+.transcript-panel {
+  position: fixed; right: 0; top: 70px; bottom: 0; width: 380px;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100; display: flex; flex-direction: column;
+}
+.transcript-panel.open { transform: translateX(0); }
+.transcript-header {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.transcript-header h3 { font-size: 1.1rem; }
+.transcript-body {
+  flex: 1; overflow-y: auto; padding: 1rem 1.5rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.transcript-msg {
+  padding: 0.8rem 1rem; border-radius: var(--radius-md);
+  font-size: 0.88rem; line-height: 1.5; max-width: 85%;
+}
+.transcript-msg.user {
+  background: rgba(226, 176, 74, 0.12); align-self: flex-end;
+  border: 1px solid rgba(226, 176, 74, 0.2);
+}
+.transcript-msg.ai {
+  background: rgba(78, 205, 196, 0.1); align-self: flex-start;
+  border: 1px solid rgba(78, 205, 196, 0.15);
+}
+.transcript-msg .msg-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+@media (max-width: 768px) {
+  .transcript-panel { width: 100%; }
+  .orb-container { width: 180px; height: 180px; }
+  .orb { width: 110px; height: 110px; }
+}
