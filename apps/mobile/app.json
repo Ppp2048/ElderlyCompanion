@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Elderly Companion",
+    "slug": "elderly-companion",
+    "scheme": "elderlycompanion",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "android": {
+      "package": "com.ppp2048.elderlycompanion",
+      "permissions": [
+        "RECORD_AUDIO",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "extra": {
+      "apiBaseUrl": "${EXPO_PUBLIC_API_BASE_URL}",
+      "elevenLabsAgentApi": "${EXPO_PUBLIC_ELEVENLABS_AGENT_API}"
+    }
+  }
+}

@@ -1,20 +1,20 @@
 {
-  "name": "ai-companion-elderly",
-  "version": "1.0.0",
-  "description": "Elderly Companion Voice Intelligence System",
-  "main": "server.js",
+  "name": "elderly-companion-voice-intelligence-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first voice companion MVP for elderly users with proactive outreach, memory, reminders, and caregiver escalation.",
+  "workspaces": [
+    "apps/mobile",
+    "apps/backend",
+    "packages/shared"
+  ],
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "node --test"
+    "dev:mobile": "npm run dev --workspace @elderly-companion/mobile",
+    "dev:backend": "npm run dev --workspace @elderly-companion/backend",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspace @elderly-companion/shared"
   },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.0",
-    "jsonwebtoken": "^9.0.2",
-    "node-cron": "^3.0.3",
-    "uuid": "^9.0.1",
-    "ws": "^8.16.0"
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

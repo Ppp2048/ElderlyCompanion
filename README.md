@@ -1,98 +1,110 @@
-# 🧑‍⚕️ Elderly Companion Voice Intelligence System
+# Elderly Companion Voice Intelligence System
 
-A **proactive AI voice companion** for elderly individuals that maintains natural conversations, detects loneliness and distress, and escalates to caregivers when needed.
+Production-style MVP scaffold for a phone-first mobile app that helps elderly users stay connected through voice conversations, reminders, proactive check-ins, and caregiver escalation.
 
-## ✨ Features
+## What This Repo Contains
 
-- 🗣️ **Natural Voice Conversations** — Browser-based STT/TTS with warm, slow speech
-- 🧠 **Intelligent Memory** — Remembers names, preferences, health context, conversation history
-- 💛 **Loneliness Detection** — Multi-factor scoring (0–1) analyzing silence, frequency, sentiment, keywords
-- 🚨 **Emergency Response** — Distress keyword detection + multi-step caregiver escalation
-- ⏰ **Proactive Outreach** — AI initiates conversations when loneliness detected
-- 📊 **Caregiver Dashboard** — Real-time alerts, sentiment trends, reminder management
+- `apps/mobile`: React Native + Expo mobile app scaffold designed for Android-first elderly-friendly use.
+- `apps/backend`: Node.js + TypeScript API and orchestration layer.
+- `packages/shared`: shared domain models, prompts, scoring logic, reminder logic, distress detection, and offline queue behavior.
+- `docs`: architecture notes, prompt specs, and implementation details.
 
-## 🏗️ Architecture
+## Product Highlights
 
-8-node agentic workflow pipeline:
+- Voice-first companion flow with tap-to-talk and mock hands-free-ready architecture
+- Large accessible mobile UI with high contrast, simple states, and one-handed use
+- Local-first profile, reminders, and conversation state caching
+- Loneliness / disengagement scoring with proactive outreach decisions
+- Distress detection with calm urgent flow and caregiver escalation stubs
+- Offline queue support with retry behavior for weak or dropped connectivity
+- Voice provider abstraction with ElevenLabs custom agent placeholder integration
 
+## Workspace Layout
+
+```text
+apps/
+  mobile/
+  backend/
+packages/
+  shared/
+docs/
+tests/
 ```
-Memory Retrieval → Loneliness Detection → Outreach Decision → Context Builder
-→ Safety Guardrail → ElevenLabs Agent → Conversation Logging → Caregiver Escalation
-```
 
-## 🚀 Quick Start
+## Setup
+
+1. Install Node.js 20 or newer.
+2. Copy `.env.example` to `.env` and fill in the credentials you actually have.
+3. Install dependencies from the repo root:
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the server
-npm run dev
-
-# Open in browser
-# http://localhost:3000
 ```
 
-## 📝 Setup
+4. Start the backend:
 
-1. Copy `.env.example` to `.env`
-2. (Optional) Add your ElevenLabs Agent API URL
-3. Run `npm install` and `npm run dev`
-4. Sign up at `http://localhost:3000/signup`
-5. Start talking to your companion!
-
-## 🔌 ElevenLabs Integration
-
-To connect a real ElevenLabs voice agent:
-
-1. Create an agent at [ElevenLabs](https://elevenlabs.io)
-2. Get your agent API endpoint
-3. Set `ELEVENLABS_AGENT_API` in your `.env` file
-
-Without the API, the system runs in **simulated mode** with contextual responses.
-
-## 📁 Project Structure
-
-```
-├── server.js              # Express + WebSocket server
-├── config/default.js      # Centralized configuration
-├── nodes/                 # 8 workflow nodes
-│   ├── index.js           # Pipeline orchestrator
-│   ├── memoryRetrievalNode.js
-│   ├── lonelinessDetectionNode.js
-│   ├── outreachDecisionNode.js
-│   ├── contextBuilderNode.js
-│   ├── safetyGuardrailNode.js
-│   ├── elevenLabsNode.js
-│   ├── conversationLoggingNode.js
-│   └── caregiverEscalationNode.js
-├── services/              # Auth, memory, proactive, sentiment
-├── public/                # Frontend website
-│   ├── index.html         # Landing page
-│   ├── login.html         # Login
-│   ├── signup.html        # Registration
-│   ├── companion.html     # Voice companion
-│   └── dashboard.html     # Caregiver dashboard
-└── memory/data/           # Persisted JSON data
+```bash
+npm run dev:backend
 ```
 
-## 📊 Workflow Output
+5. Start the mobile app:
 
-Each interaction produces structured output:
-
-```json
-{
-  "action_taken": "INITIATE_CALL",
-  "loneliness_score": 0.72,
-  "risk_label": "HIGH",
-  "conversation_transcript": "...",
-  "escalation_status": { "escalated": false }
-}
+```bash
+npm run dev:mobile
 ```
 
-## 🔒 Safety
+6. Use Expo Go or an Android emulator to run the app.
 
-- No medical diagnoses provided
-- No harmful suggestions
-- Multi-step escalation for emergencies
-- Confirmation loops for critical actions
+## MVP Scope In This Scaffold
+
+- Onboarding with microphone and notification permission prompts
+- Home screen with a primary talk button and reminder summary
+- Caregiver setup flow
+- Mobile conversation state orchestration
+- Reminder acknowledgment flow
+- Offline sync queue
+- Testable shared logic for scoring, distress, reminders, and queue behavior
+- Backend mock orchestration with future-ready service boundaries
+
+## Mocked In This MVP
+
+- Speech-to-text provider
+- Text-to-speech provider
+- ElevenLabs custom agent invocation
+- SMS / webhook caregiver notification delivery
+- Push notifications
+- Long-running background outreach scheduling on-device
+
+## Real Credentials Needed Later
+
+- `ELEVENLABS_AGENT_API`
+- `ELEVENLABS_API_KEY`
+- `OPENAI_API_KEY` if you use OpenAI orchestration
+- caregiver webhook or SMS provider credentials
+
+## Repository Portability
+
+This repo uses plain Expo, TypeScript, Express-style backend structure, shared domain modules, Markdown docs, and environment variables only. Nothing depends on a single editor workflow or agent-specific tooling.
+
+## What Was Built
+
+- Mobile app scaffold
+- Core elderly-safe screens
+- State management and service abstraction
+- Memory, reminder, distress, scoring, outreach, and offline queue modules
+- Backend orchestration and persistence stubs
+- Prompt and architecture docs
+- Shared testable core logic
+
+## Next 10 Highest-Value Tasks
+
+1. Install dependencies and verify the Expo and backend apps run end to end.
+2. Replace mock STT with a real streaming speech input provider.
+3. Replace mock TTS with ElevenLabs or another production TTS integration.
+4. Connect backend orchestration to a real LLM for contextual responses.
+5. Add authenticated caregiver accounts and secure escalation delivery.
+6. Add push notification support for proactive check-ins and reminders.
+7. Persist backend data in SQLite or Postgres instead of JSON files.
+8. Add Android background task handling for reliable reminder and outreach scheduling.
+9. Add analytics and safety event auditing.
+10. Add integration tests for the full mobile-to-backend conversation loop.
